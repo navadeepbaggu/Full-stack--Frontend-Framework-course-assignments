@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+</head>
+<body>
+    <h1>College Library Membership</h1>
+    <p>Welcome to the <b>college library</b>. Explore books and build your knowledge.</p>
+    <p><i>Read the instructions before applying</i></p>
+    <a href="#">Go to Membership Form</a>
+    <hr>
+    <h1>1. Lists</h1>
+    <h3>Documents Required</h3>
+    <ul>
+        <li>Student ID card</li>
+        <li>Passport-size photograph</li>
+    </ul>
+    <h3>Application Steps</h3>
+    <ol>
+        <li>Choose a membership type</li>
+        <li> Complete the form</li>
+        <li>Visit the library</li>
+    </ol>
+    <dl>
+        <dt><b>ISBN</b></dt>
+        <dd>International Standard Book Number</dd>
+    </dl>
+    <hr>
+    <h1>2. Library Hours</h1>
+    <table border="1">
+        <thead>
+            <tr><th>Day</th><th>Opening</th><th>Closing</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Monday to Friday</td><td>9:00 AM</td><td>6:00 PM</td></tr>
+            <tr><td>Saturday</td><td>9:00 AM</td><td>1:00 PM</td></tr>
+        </tbody>
+    </table>
+    <hr>
+    <h1>3. Inline Frame</h1>
+    <iframe title="Library Notice" 
+    srcdoc="<p><h2>Library Notice</h2> </p><p> Return borrowed books within 14 days.</p>"></iframe>
+    <hr>
+    <h1>4. Membership Form</h1>
+    <form id="Membership">
+        <table>
+            <tr><td><label for="fullname">Full Name:</label></td><td><input type="text" id="fullname"></td></tr>
+            <tr><td><label for="email">Email:</label></td><td><input type="email" id="email"></td></tr>
+            <tr><td><label for="membership">Membership:</label></td><td><select id="membership">
+                <option value="Basic">Basic Membership</option>
+                <option value="Standard">Standard Membership</option>
+                <option value="Premium">Premium Membership</option>
+                <option value="lifetime">Lifetime Membership</option>
+            </select></td></tr>
+            <tr><td><label>Reading Mode:</label></td> <td><input type="radio" value="Print" id="print"><label for="print">Print</label><input type="radio" value="Digital" id="digital"><label for="digital">Digital</label></td></tr>
+            <tr><td><label for="interests">Interests:</label></td><td><input type="checkbox" id="interests"><label for="interests">Science</label><input type="checkbox" id="interests2"><label for="interests2">Literature</label></td></tr>
+            <tr><td><label for="suggestions">Books Suggestions:</label></td><td><textarea id="suggestions"></textarea></td></tr>
+            <tr><td><input type="checkbox" id="terms"></td><td><label for="terms">I agree to the library rules</label></td></tr>
+            <tr><td><input type="submit" value="Apply"></td><td><input type="reset" value="Reset"></td></tr>
+        </table>
+
+    </form>
+    <hr>
+</body>
+</html>

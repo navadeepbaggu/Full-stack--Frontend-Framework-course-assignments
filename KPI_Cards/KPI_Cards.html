@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Overview</title>
+    <style>
+        *{ box-sizing:border-box;}
+        .kpi-grid{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+            
+        }
+        h1 {
+            font-family:"arial";
+    font-size: 40px;
+    font-weight: 700;
+    color: #064e3b;
+    margin: 0 0 8px;
+}
+        .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+        .card-top h2{margin:0; font-size: 34px;font-weight: 600;}
+        .badge{padding: 6px 12px; background: #ede9fe; border-radius: 20px; font-size: 12px;font-weight: 700; color: #4338ca;}
+        .value{ color: #64748b;}
+        .value{color: #4f46e5; font-size: 36px; font-weight: 700; margin:20px 0 8px;}
+         .note{margin: 0; color: #64748b; font-size: 18px;}
+         .kpi-card{
+            box-sizing:border-box;
+            padding: 24px; 
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.328) 
+         }
+</style>
+</head> 
+<body>
+    <h1>Student Overview</h1>
+    <p>Academic Performance at a glance</p>
+    <div class="kpi-grid">
+        <section class="kpi-card">
+            <div class="card-top" >
+                <h2>Total Students</h2>
+                <span class="badge">Active</span>
+            </div>
+            <p class="value">1,250</p>
+            <p class="note">Across all departments</p>
+        </section>
+    
+     
+        <section class="kpi-card">
+            <div class="card-top" >
+                <h2>Attendance</h2>
+                <span class="badge">Today</span>
+            </div>
+            <p class="value">92%</p>
+            <p class="note">Present today</p>
+        </section>
+    
+     
+        <section class="kpi-card">
+            <div class="card-top">
+                <h2>Certifications</h2>
+                <span class="badge">verified</span>
+            </div>
+            <p class="value">860</p>
+            <p class="note">Completed certifications</p>
+        </section>
+    
+     
+        <section class="kpi-card">
+            <div class="card-top" >
+                <h2>Placements</h2>
+                <span class="badge">Placed</span>
+            </div>
+            <p class="value">320</p>
+            <p class="note">Students placed</p>
+        </section>
+    </div>
+    
+        
+    
+        
+       
+</body>
+</html>
