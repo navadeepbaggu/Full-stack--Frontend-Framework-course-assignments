@@ -1,0 +1,278 @@
+
+/* 1. Light Theme - Design Tokens */
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #e2e8f0;
+    --spacing: 20px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. Dark Theme */
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --border-color: #334155;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 4. Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+/* 5. Theme Button */
+.theme-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* 6. Main Container */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px;
+}
+
+.welcome {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.welcome p {
+    color: var(--text-color);
+}
+
+/* 7. Dashboard Grid */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+
+    /* Container Query */
+    container-type: inline-size;
+}
+
+/* 8. Dashboard Cards */
+.card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+
+    /* Entrance Animation */
+    opacity: 0;
+    animation: fadeIn 0.7s ease forwards;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+/* 9. Hover Effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+    color: var(--primary-color);
+}
+
+.card p {
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--bg-color);
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.card a {
+    display: block;
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+/* 10. :has() Selector */
+.card:has(.status) {
+    border-left: 5px solid var(--primary-color);
+}
+
+/* Highlight the announcement card */
+.card:has(a[href*="lms.kluniversity.in"]) {
+    border-left: 5px solid orange;
+}
+/* 11. Container Queries */
+@container (max-width: 550px) {
+    .card {
+        padding: 15px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+}
+
+/* 12. Entrance Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 13. Footer */
+footer {
+    text-align: center;
+    margin-top: 50px;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* 14. Responsive Design */
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .welcome h1 {
+        font-size: 25px;
+    }
+}
+
+/* 15. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .card {
+        opacity: 1;
+        transform: none;
+    }
+}
